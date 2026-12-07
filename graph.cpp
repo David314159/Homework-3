@@ -162,7 +162,7 @@ int within(const Graph& g, int actor, int k) {
 int farthest(const Graph& g, int actor) {
     std::vector<int> dist;
     std::vector<Edge> parent;
-    bfs(g, actor, -1, k, dist, parent);
+    bfs(g, actor, -1, -1, dist, parent);
     
     int best = 0;
     for (int d : dist){
