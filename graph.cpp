@@ -177,7 +177,7 @@ int avoid(const Graph& g, int a, int b, int blocked) {
 
     std::vector<int> dist;
     std::vector<Edge> parent;
-    bfs(g, actor, blocked, -1, dist, parent);
+    bfs(g, a, blocked, -1, dist, parent);
 
     
     return dist[b];
