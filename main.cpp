@@ -56,13 +56,8 @@ static std::string answerQuery(const Graph& g, const std::vector<std::string>& w
 // file cannot be opened. Each line is a movie title followed by the names of
 // its actors, separated by spaces (Section 8.1).
 static bool loadData(Graph& g, const std::string& path) {
-    // TODO: open the file; for each line, read the title and the actor names,
-    // turn each name into an id with addActor, then call addMovie
-    std::ifstream in(filename);
-    if (!in) {
-        std::cerr << "Error: cannot open " << filename << "\n";
-        std::exit(1);
-    }
+    std::ifstream in(path);
+    if (!in) return false;
 
     std::string line;
     while (std::getline(in, line)) {
@@ -79,16 +74,22 @@ static bool loadData(Graph& g, const std::string& path) {
 
         addMovie(g, title, cast);          // once per line, even for repeated titles
     }
+    return true;
 }
 
+
 int main(int argc, char* argv[]) {
-    =    if (argc != 3) {
+    if (argc != 3) {
         std::cerr << "Usage: ./sixdegrees <input_file> <output_file>\n";
         return 1;
     }
 
     Graph g;
-    loadData(g, "cleaned_movielist.txt");   // exits with status 1 if we can't open
+    const std::string dataFile = "cleaned_movielist.txt";
+    if (!loadData(g, dataFile)) {
+        std::cerr << "Error: cannot open " << dataFile << "\n";
+        return 1;
+    }
 
     std::ifstream input(argv[1]);
     if (!input) {
@@ -115,9 +116,10 @@ int main(int argc, char* argv[]) {
         // blank lines give no output
         if (words.empty()) continue;
 
-        // answerQuery (provided) picks right function and formats the result
+        // answerQuery (provided) picks the right function and formats the result
         output << answerQuery(g, words) << "\n";
     }
 
     return 0;
-}
+};
+
